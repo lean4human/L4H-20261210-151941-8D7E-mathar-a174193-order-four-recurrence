@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151941-8D7E-mathar-a174193-order-four-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Work in $\\mathbb{Q}[[x]]$ and define\n\n$$\n\\begin{aligned}\nP(x)&=1-8x+13x^2+24x^3-48x^4,\\\\\nB(x)&=1-6x+x^2+34x^3-26x^4-4x^5,\\\\\nD(x)&=2x^2(1-x)(1-4x)^2.\n\\end{aligned}\n$$\n\nCall $A(x)$ a source series if there is an $s(x)\\in\\mathbb{Q}[[x]]$ with $s(0)=1$, $s(x)^2=1-4x$, and $D(x)A(x)=P(x)-B(x)s(x)$.\n\nDoes a source series exist, and does every such $A(x)$ have coefficients $a(n)=[x^n]A(x)$ satisfying Mathar’s recurrence for every integer $n\\ge 4$?\n\n$$\n\\begin{aligned}\n&-(n+2)(404489n-1866368)a(n)\\\\\n&\\quad +(3147815n^2-8680082n-14098754)a(n-1)\\\\\n&\\quad +2(-2336439n^2+652022n+14514849)a(n-2)\\\\\n&\\quad +8(-1044770n^2+10585023n-20370553)a(n-3)\\\\\n&\\quad +8(642982n-2004177)(2n-9)a(n-4)=0.\n\\end{aligned}\n$$",
+          "title": "Mathar’s fourth-order recurrence conjecture for OEIS A174193",
+          "value": "The recurrence determines the coefficients of the displayed algebraic series from its first four coefficients."
+        },
+        "zh": {
+          "statement": "在形式幂级数环 $\\mathbb{Q}[[x]]$ 中定义\n\n$$\n\\begin{aligned}\nP(x)&=1-8x+13x^2+24x^3-48x^4,\\\\\nB(x)&=1-6x+x^2+34x^3-26x^4-4x^5,\\\\\nD(x)&=2x^2(1-x)(1-4x)^2.\n\\end{aligned}\n$$\n\n若存在 $s(x)\\in\\mathbb{Q}[[x]]$ 使得 $s(0)=1$、$s(x)^2=1-4x$ 且 $D(x)A(x)=P(x)-B(x)s(x)$，就称 $A(x)$ 为满足源方程的级数。\n\n这样的级数是否存在？对每个这样的 $A(x)$，其系数 $a(n)=[x^n]A(x)$ 是否对所有整数 $n\\ge 4$ 都满足 Mathar 的递推式？\n\n$$\n\\begin{aligned}\n&-(n+2)(404489n-1866368)a(n)\\\\\n&\\quad +(3147815n^2-8680082n-14098754)a(n-1)\\\\\n&\\quad +2(-2336439n^2+652022n+14514849)a(n-2)\\\\\n&\\quad +8(-1044770n^2+10585023n-20370553)a(n-3)\\\\\n&\\quad +8(642982n-2004177)(2n-9)a(n-4)=0.\n\\end{aligned}\n$$",
+          "title": "Mathar 关于 OEIS A174193 的四阶递推猜想",
+          "value": "该递推式由前四项确定所给代数级数的所有系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "FORMULA, the entry labelled “Conjecture” immediately after “G.f.” The generating function is on the preceding two lines, and the OFFSET is 0,3.",
+        "path": "README.md",
+        "prior_credit": "R. J. Mathar contributed the recurrence conjecture to OEIS A174193 on 14 June 2016. Trureturing’s cited Lean declaration proves that the normalized algebraic series exists and that the recurrence holds at every index at least four for every series satisfying the source equation.",
+        "revision": "cdd4a065cf819261479b06a9d05b8fcb1567ade5",
+        "sha256": "220294b51d90916e0e349511852591f94e2b83dc0a1a349ffc365a7d192026d0"
+      },
+      "state": "preparing",
+      "target_digest": "49a3d55135cc1649cfde1bfa69de731c95c5e5bcba62d60a2aa8b721bbed8c39"
+    }
+  }
 }
