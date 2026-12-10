@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The denominator contains X squared and has constant coefficient zero. Its use in Lean is by multiplication.",
+      "clause": "source-polynomials",
+      "conclusion": "The three assigned expressions agree term for term with the numerator components and denominator in the OEIS generating function.",
+      "definitions": "P is the rational numerator term, B multiplies the square root, and D includes the squared radicand factor.",
+      "dependencies": "Mathlib PowerSeries over the rationals provides the formal variable and the ring operations for all four definitions.",
+      "hypotheses": "All expressions are interpreted over the rational numbers in the formal power series ring.",
+      "nonvacuity": "D is nonzero because its coefficient of degree two is 2. The remaining factors have nonzero constant coefficient.",
+      "quantifiers": "The polynomials are fixed expressions in the single formal indeterminate X over the rational numbers.",
+      "scope_and_credit": "The expressions come from the two lines of the OEIS generating function preceding the Mathar recurrence entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root is expanded at X equal to zero, where its constant term is one. The denominator itself has zero constant term.",
+      "clause": "normalized-source-series",
+      "conclusion": "A qualifies as a source series exactly under the existential predicate given by the normalized cleared generating function.",
+      "definitions": "The formal square root has constant coefficient one, squares to 1 minus 4X, and appears in the cleared equation.",
+      "dependencies": "This predicate uses the locally defined radicand, numerator terms and denominator, with Mathlib constantCoeff.",
+      "hypotheses": "The witness s satisfies all three equalities together. Lean keeps the multiplication by the original denominator.",
+      "nonvacuity": "The fixed upstream source_exists declaration at line 169 supplies a rational series together with a branch witness.",
+      "quantifiers": "For each proposed rational series A, the predicate requires the existence of a rational formal power series s.",
+      "scope_and_credit": "The normalized multiplication equation formalizes the OEIS generating function over rational formal power series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Existence includes regularity at degree zero in the power series ring, where direct division by D requires cancellation.",
+      "clause": "source-series-existence",
+      "conclusion": "Lean explicitly asserts the existence asked in the first part of the frozen manuscript sentence.",
+      "definitions": "The existence conjunct uses a174193IsSourceSeries with the branch normalization and exact cleared identity.",
+      "dependencies": "The target uses only the preceding frozen definitions. The later fixed proof supplies source_exists as the first conjunct.",
+      "hypotheses": "This existence assertion is unconditional within the fixed rational formal power series setting.",
+      "nonvacuity": "The existential conjunct supplies an actual qualifying A and prevents the universal recurrence from holding vacuously.",
+      "quantifiers": "The first conjunct asserts the existence of at least one rational formal power series A satisfying the predicate.",
+      "scope_and_credit": "Existence makes explicit the series presupposed by the OEIS generating function. Trureturing supplies the fixed Lean proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS offset starts at zero. At n equal to four the four lagged indices are 3, 2, 1 and 0, so every natural subtraction is exact.",
+      "clause": "indices-and-coefficients",
+      "conclusion": "The manuscript integer range and the guarded Lean natural range index the same coefficient assertions.",
+      "definitions": "The coefficient notation a(n) is coefficient extraction at degree n, represented in Lean by coeff n A.",
+      "dependencies": "Mathlib supplies natural indices and rational coefficient extraction. The recurrence casts n to the rationals for the scalar factors.",
+      "hypotheses": "The universally quantified series satisfies a174193IsSourceSeries and the current index satisfies 4 ≤ n.",
+      "nonvacuity": "The first target conjunct gives a qualifying series, and n equal to four belongs to the quantified index range.",
+      "quantifiers": "For every rational formal power series A that satisfies the source predicate, the recurrence ranges over all natural n at least four.",
+      "scope_and_credit": "The original offset and fourth lag supply the natural lower bound for the Mathar recurrence in the OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to four the fifth term uses coefficient zero. The leading factor is nonzero throughout the integer range since 1866368 is not divisible by 404489.",
+      "clause": "five-term-recurrence",
+      "conclusion": "Every sign, polynomial coefficient, lag and outside factor 2 or 8 matches the OEIS five-term left-hand side, with right-hand side zero.",
+      "definitions": "The five summands use coeff n A and coeff (n minus k) A for k from one to four, all in the rational numbers.",
+      "dependencies": "The frozen formula uses rational arithmetic and coefficient extraction. The fixed proof invokes recurrence_from_operator and the cited Euler coefficient lemma.",
+      "hypotheses": "The scalar factors use the rational cast of n, and the guarded natural index n is used for each coefficient position.",
+      "nonvacuity": "Existence supplies a series to which all five-term assertions apply, including the first case n equal to four.",
+      "quantifiers": "Each equality is a consequence of the same source-series predicate and the universal bound on n in the preceding Lean line.",
+      "scope_and_credit": "R. J. Mathar proposed this identity on 14 June 2016. Trureturing proves the full guarded identity and the separate existence conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "13438d8e6273ce0b76f644874dda1fdfe92859fcbe7971efe1417b56cf24e221",
+  "repository": "lean4human/L4H-20261210-151941-8D7E-mathar-a174193-order-four-recurrence",
+  "reviewer_operation": "site-review-0EOhfSP7BWydmYNco1BLPKwiYFU4U5HlVe3aDaNvktA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS FORMULA entry supplies the rational numerator term, the square-root multiplier, the radicand, the full denominator and all five terms of the recurrence. The expansion at zero determines the normalized branch, while the offset zero and the fourth lag establish the full index range. The frozen proposition covers the presupposed existence and the universal equality on that range. The NAME entry concerns a separate permutation counting identification.",
+  "source_digest": "220294b51d90916e0e349511852591f94e2b83dc0a1a349ffc365a7d192026d0",
+  "target_id": "proposition"
+}
