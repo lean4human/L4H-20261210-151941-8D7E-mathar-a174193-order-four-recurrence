@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{Q}[[x]]$ and define\n\n$$\n\\begin{aligned}\nP(x)&=1-8x+13x^2+24x^3-48x^4,\\\\\nB(x)&=1-6x+x^2+34x^3-26x^4-4x^5,\\\\\nD(x)&=2x^2(1-x)(1-4x)^2.\n\\end{aligned}\n$$",
+      "id": "source-polynomials",
+      "lean_fragment": "noncomputable def a174193Radicand : PowerSeries ℚ := 1 - 4 * X\n\nnoncomputable def a174193RationalNumerator : PowerSeries ℚ :=\n  1 - 8 * X + 13 * X ^ 2 + 24 * X ^ 3 - 48 * X ^ 4\n\nnoncomputable def a174193RootMultiplier : PowerSeries ℚ :=\n  1 - 6 * X + X ^ 2 + 34 * X ^ 3 - 26 * X ^ 4 - 4 * X ^ 5\n\nnoncomputable def a174193Denominator : PowerSeries ℚ := 2 * X ^ 2 * (1 - X) * a174193Radicand ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $A(x)$ a source series if there is an $s(x)\\in\\mathbb{Q}[[x]]$ with $s(0)=1$, $s(x)^2=1-4x$, and $D(x)A(x)=P(x)-B(x)s(x)$.",
+      "id": "normalized-source-series",
+      "lean_fragment": "def a174193IsSourceSeries (A : PowerSeries ℚ) : Prop :=\n  ∃ s : PowerSeries ℚ,\n    constantCoeff s = 1 ∧ s ^ 2 = a174193Radicand ∧ a174193Denominator * A = a174193RationalNumerator - a174193RootMultiplier * s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does a source series exist, and does every such $A(x)$ have coefficients $a(n)=[x^n]A(x)$ satisfying Mathar’s recurrence for every integer $n\\ge 4$?",
+      "id": "source-series-existence",
+      "lean_fragment": "  (∃ A : PowerSeries ℚ, a174193IsSourceSeries A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does a source series exist, and does every such $A(x)$ have coefficients $a(n)=[x^n]A(x)$ satisfying Mathar’s recurrence for every integer $n\\ge 4$?",
+      "id": "indices-and-coefficients",
+      "lean_fragment": "  ∀ A : PowerSeries ℚ, a174193IsSourceSeries A → ∀ n : ℕ, 4 ≤ n →\n    -((n : ℚ) + 2) * (404489 * (n : ℚ) - 1866368) * coeff n A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n&-(n+2)(404489n-1866368)a(n)\\\\\n&\\quad +(3147815n^2-8680082n-14098754)a(n-1)\\\\\n&\\quad +2(-2336439n^2+652022n+14514849)a(n-2)\\\\\n&\\quad +8(-1044770n^2+10585023n-20370553)a(n-3)\\\\\n&\\quad +8(642982n-2004177)(2n-9)a(n-4)=0.\n\\end{aligned}\n$$",
+      "id": "five-term-recurrence",
+      "lean_fragment": "    -((n : ℚ) + 2) * (404489 * (n : ℚ) - 1866368) * coeff n A\n + (3147815 * (n : ℚ) ^ 2 - 8680082 * (n : ℚ) - 14098754) * coeff (n - 1) A\n + 2 * (-2336439 * (n : ℚ) ^ 2 + 652022 * (n : ℚ) + 14514849) * coeff (n - 2) A\n + 8 * (-1044770 * (n : ℚ) ^ 2 + 10585023 * (n : ℚ) - 20370553) * coeff (n - 3) A\n + 8 * (642982 * (n : ℚ) - 2004177) * (2 * (n : ℚ) - 9) * coeff (n - 4) A = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cdd4a065cf819261479b06a9d05b8fcb1567ade5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target defines the rational formal series by its normalized square root and cleared equation. It asks for existence and the exact guarded recurrence for every such series.",
+      "credit": "R. J. Mathar contributed the recurrence conjecture to OEIS A174193 on 14 June 2016. The fixed Trureturing Lean declaration provides the complete later proof.",
+      "motivation": "The algebraic generating function in OEIS A174193 leads to a fourth-order recurrence for its coefficients. The recurrence determines all higher coefficients from the first four.",
+      "statement": "Work in $\\mathbb{Q}[[x]]$ and define\n\n$$\n\\begin{aligned}\nP(x)&=1-8x+13x^2+24x^3-48x^4,\\\\\nB(x)&=1-6x+x^2+34x^3-26x^4-4x^5,\\\\\nD(x)&=2x^2(1-x)(1-4x)^2.\n\\end{aligned}\n$$\n\nCall $A(x)$ a source series if there is an $s(x)\\in\\mathbb{Q}[[x]]$ with $s(0)=1$, $s(x)^2=1-4x$, and $D(x)A(x)=P(x)-B(x)s(x)$.\n\nDoes a source series exist, and does every such $A(x)$ have coefficients $a(n)=[x^n]A(x)$ satisfying Mathar’s recurrence for every integer $n\\ge 4$?\n\n$$\n\\begin{aligned}\n&-(n+2)(404489n-1866368)a(n)\\\\\n&\\quad +(3147815n^2-8680082n-14098754)a(n-1)\\\\\n&\\quad +2(-2336439n^2+652022n+14514849)a(n-2)\\\\\n&\\quad +8(-1044770n^2+10585023n-20370553)a(n-3)\\\\\n&\\quad +8(642982n-2004177)(2n-9)a(n-4)=0.\n\\end{aligned}\n$$",
+      "title": "Mathar’s fourth-order recurrence conjecture for OEIS A174193"
+    },
+    "zh": {
+      "contribution": "冻结目标用归一化平方根和清分母后的等式定义有理形式幂级数，断言该级数存在，并给出所有此类级数在下标至少为四时满足的逐项递推式。",
+      "credit": "R. J. Mathar 于 2016 年 6 月 14 日在 OEIS A174193 提出递推猜想。Trureturing 在所引固定 Lean 声明中给出完整证明。",
+      "motivation": "OEIS A174193 给出了一个代数生成函数。四阶递推式可由前四项确定该级数的其余系数。",
+      "statement": "在形式幂级数环 $\\mathbb{Q}[[x]]$ 中定义\n\n$$\n\\begin{aligned}\nP(x)&=1-8x+13x^2+24x^3-48x^4,\\\\\nB(x)&=1-6x+x^2+34x^3-26x^4-4x^5,\\\\\nD(x)&=2x^2(1-x)(1-4x)^2.\n\\end{aligned}\n$$\n\n若存在 $s(x)\\in\\mathbb{Q}[[x]]$ 使得 $s(0)=1$、$s(x)^2=1-4x$ 且 $D(x)A(x)=P(x)-B(x)s(x)$，就称 $A(x)$ 为满足源方程的级数。\n\n这样的级数是否存在？对每个这样的 $A(x)$，其系数 $a(n)=[x^n]A(x)$ 是否对所有整数 $n\\ge 4$ 都满足 Mathar 的递推式？\n\n$$\n\\begin{aligned}\n&-(n+2)(404489n-1866368)a(n)\\\\\n&\\quad +(3147815n^2-8680082n-14098754)a(n-1)\\\\\n&\\quad +2(-2336439n^2+652022n+14514849)a(n-2)\\\\\n&\\quad +8(-1044770n^2+10585023n-20370553)a(n-3)\\\\\n&\\quad +8(642982n-2004177)(2n-9)a(n-4)=0.\n\\end{aligned}\n$$",
+      "title": "Mathar 关于 OEIS A174193 的四阶递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151941-8D7E-mathar-a174193-order-four-recurrence",
+  "review_scope": {
+    "boundary_cases": "At n equal to four the final lag is zero, and the restriction protects against truncated natural subtraction at every index in the claim.",
+    "correspondence": {
+      "conclusion": "The target asserts existence, followed by the exact zero-valued recurrence at every permitted index for each qualifying series.",
+      "correspondence": "The first OEIS index is zero. Thus the frozen integer range n at least four corresponds exactly to natural n with the same guard.",
+      "definitions": "The frozen P, B and D retain the OEIS expressions, and the normalized formal root translates the square root in the expansion at zero.",
+      "hypotheses": "The target uses rational formal power series, a square root with constant term one and the exact cleared equation. The recurrence index is at least four.",
+      "reviewer": "site-review-0EOhfSP7BWydmYNco1BLPKwiYFU4U5HlVe3aDaNvktA",
+      "scope": "The source here is Mathar’s recurrence for the displayed algebraic generating function. The permutation counting identification and the related paper’s questions are independent.",
+      "source_statement": "OEIS A174193 gives the algebraic ordinary generating function and then prints the five-term equality as Mathar’s conjecture."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its PowerSeries operations. The separate citation solution imports the exact pinned Trureturing module.",
+    "domains": "A and its normalized root lie in PowerSeries ℚ. The coefficient index is natural under 4 ≤ n, and the scalar polynomials are evaluated in ℚ.",
+    "nonvacuity": "The target contains an explicit existence conjunct. The pinned Trureturing result supplies a witness and the universal recurrence.",
+    "preparer": "site-publication-cdd4a065cf819261479b06a9d05b8fcb1567ade5",
+    "reviewer": "site-review-0EOhfSP7BWydmYNco1BLPKwiYFU4U5HlVe3aDaNvktA",
+    "source_sha256": "220294b51d90916e0e349511852591f94e2b83dc0a1a349ffc365a7d192026d0",
+    "target_digest": "49a3d55135cc1649cfde1bfa69de731c95c5e5bcba62d60a2aa8b721bbed8c39"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "FORMULA, the entry labelled “Conjecture” immediately after “G.f.” The generating function is on the preceding two lines, and the OFFSET is 0,3.",
+    "path": "README.md",
+    "prior_credit": "R. J. Mathar contributed the recurrence conjecture to OEIS A174193 on 14 June 2016. Trureturing’s cited Lean declaration proves that the normalized algebraic series exists and that the recurrence holds at every index at least four for every series satisfying the source equation.",
+    "revision": "cdd4a065cf819261479b06a9d05b8fcb1567ade5",
+    "sha256": "220294b51d90916e0e349511852591f94e2b83dc0a1a349ffc365a7d192026d0"
+  },
+  "source_digest": "220294b51d90916e0e349511852591f94e2b83dc0a1a349ffc365a7d192026d0",
+  "sources": {
+    "README.md": {
+      "sha256": "220294b51d90916e0e349511852591f94e2b83dc0a1a349ffc365a7d192026d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nnoncomputable def a174193Radicand : PowerSeries ℚ := 1 - 4 * X\n\nnoncomputable def a174193RationalNumerator : PowerSeries ℚ :=\n  1 - 8 * X + 13 * X ^ 2 + 24 * X ^ 3 - 48 * X ^ 4\n\nnoncomputable def a174193RootMultiplier : PowerSeries ℚ :=\n  1 - 6 * X + X ^ 2 + 34 * X ^ 3 - 26 * X ^ 4 - 4 * X ^ 5\n\nnoncomputable def a174193Denominator : PowerSeries ℚ := 2 * X ^ 2 * (1 - X) * a174193Radicand ^ 2\n\ndef a174193IsSourceSeries (A : PowerSeries ℚ) : Prop :=\n  ∃ s : PowerSeries ℚ,\n    constantCoeff s = 1 ∧ s ^ 2 = a174193Radicand ∧ a174193Denominator * A = a174193RationalNumerator - a174193RootMultiplier * s\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, a174193IsSourceSeries A) ∧\n  ∀ A : PowerSeries ℚ, a174193IsSourceSeries A → ∀ n : ℕ, 4 ≤ n →\n    -((n : ℚ) + 2) * (404489 * (n : ℚ) - 1866368) * coeff n A\n + (3147815 * (n : ℚ) ^ 2 - 8680082 * (n : ℚ) - 14098754) * coeff (n - 1) A\n + 2 * (-2336439 * (n : ℚ) ^ 2 + 652022 * (n : ℚ) + 14514849) * coeff (n - 2) A\n + 8 * (-1044770 * (n : ℚ) ^ 2 + 10585023 * (n : ℚ) - 20370553) * coeff (n - 3) A\n + 8 * (642982 * (n : ℚ) - 2004177) * (2 * (n : ℚ) - 9) * coeff (n - 4) A = 0\n",
+    "state": "preparing",
+    "target_digest": "49a3d55135cc1649cfde1bfa69de731c95c5e5bcba62d60a2aa8b721bbed8c39"
+  },
+  "target_id": "proposition"
+}

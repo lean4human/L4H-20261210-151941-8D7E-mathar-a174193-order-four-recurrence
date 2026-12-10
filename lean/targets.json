@@ -24,6 +24,30 @@
           "value": "该递推式由前四项确定所给代数级数的所有系数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n equal to four the final lag is zero, and the restriction protects against truncated natural subtraction at every index in the claim.",
+        "correspondence": {
+          "conclusion": "The target asserts existence, followed by the exact zero-valued recurrence at every permitted index for each qualifying series.",
+          "correspondence": "The first OEIS index is zero. Thus the frozen integer range n at least four corresponds exactly to natural n with the same guard.",
+          "definitions": "The frozen P, B and D retain the OEIS expressions, and the normalized formal root translates the square root in the expansion at zero.",
+          "hypotheses": "The target uses rational formal power series, a square root with constant term one and the exact cleared equation. The recurrence index is at least four.",
+          "reviewer": "site-review-0EOhfSP7BWydmYNco1BLPKwiYFU4U5HlVe3aDaNvktA",
+          "scope": "The source here is Mathar’s recurrence for the displayed algebraic generating function. The permutation counting identification and the related paper’s questions are independent.",
+          "source_statement": "OEIS A174193 gives the algebraic ordinary generating function and then prints the five-term equality as Mathar’s conjecture."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its PowerSeries operations. The separate citation solution imports the exact pinned Trureturing module.",
+        "domains": "A and its normalized root lie in PowerSeries ℚ. The coefficient index is natural under 4 ≤ n, and the scalar polynomials are evaluated in ℚ.",
+        "evidence": {
+          "audit_sha256": "a4e6b8ab1fd2ce5930b307c8dd4fba71ae11df2f85a40af7e39c06eb9a0a7dcb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "13438d8e6273ce0b76f644874dda1fdfe92859fcbe7971efe1417b56cf24e221"
+        },
+        "nonvacuity": "The target contains an explicit existence conjunct. The pinned Trureturing result supplies a witness and the universal recurrence.",
+        "preparer": "site-publication-cdd4a065cf819261479b06a9d05b8fcb1567ade5",
+        "reviewer": "site-review-0EOhfSP7BWydmYNco1BLPKwiYFU4U5HlVe3aDaNvktA",
+        "source_sha256": "220294b51d90916e0e349511852591f94e2b83dc0a1a349ffc365a7d192026d0",
+        "target_digest": "49a3d55135cc1649cfde1bfa69de731c95c5e5bcba62d60a2aa8b721bbed8c39"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "cdd4a065cf819261479b06a9d05b8fcb1567ade5",
         "sha256": "220294b51d90916e0e349511852591f94e2b83dc0a1a349ffc365a7d192026d0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "49a3d55135cc1649cfde1bfa69de731c95c5e5bcba62d60a2aa8b721bbed8c39"
     }
   }
